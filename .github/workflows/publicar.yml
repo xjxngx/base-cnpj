@@ -1,0 +1,48 @@
+name: Publicar base
+
+on:
+  schedule:
+    - cron: "17 14 * * 2"   # toda terça; só publica quando há mês novo
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["*.py", "requirements.txt", ".github/workflows/publicar.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          df -h .
+      - run: pip install -q -r requirements.txt
+      - id: base
+        run: python -u publicar.py
+      - name: Publicar
+        if: steps.base.outputs.novo == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MES: ${{ steps.base.outputs.mes }}
+        run: |
+          gh release view "base-$MES" >/dev/null 2>&1 || gh release create "base-$MES" --title "Base CNPJ $MES" \
+            --notes "Dados abertos do CNPJ da Receita Federal, $MES, em formato DuckDB dividido em partes."
+          gh release upload "base-$MES" saida/* --clobber
+          # O índice só muda depois que os arquivos estão no ar.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add base.json
+          git commit -m "Base de $MES"
+          git pull --rebase origin main
+          git push
