@@ -2,7 +2,7 @@ name: Publicar base
 
 on:
   schedule:
-    - cron: "17 14 * * 2"   # toda terça; só publica quando há mês novo
+    - cron: "17 14 * * *"   # todo dia; só publica quando há mês novo
   workflow_dispatch:
   push:
     branches: [main]
@@ -29,7 +29,13 @@ jobs:
           df -h .
       - run: pip install -q -r requirements.txt
       - id: base
-        run: python -u publicar.py
+        # O site da Receita oscila: cada tentativa continua de onde a anterior parou.
+        run: |
+          for i in 1 2 3 4 5; do
+            python -u publicar.py && exit 0
+            echo "tentativa $i falhou"; sleep 300
+          done
+          exit 1
       - name: Publicar
         if: steps.base.outputs.novo == 'sim'
         env:

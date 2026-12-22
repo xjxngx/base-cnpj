@@ -5,7 +5,7 @@ Contém só dados públicos: CNPJ, situação cadastral, datas, CNAE, nome fanta
 
 - Os arquivos ficam em [Releases](../../releases), divididos em partes de 1 GB.
 - `base.json` traz o mês publicado, a lista de partes e o SHA-256 de cada uma.
-- Uma rotina do GitHub confere toda terça-feira se há um mês novo e publica sozinha.
+- Uma rotina do GitHub confere todo dia se há um mês novo e publica sozinha.
 
 Para montar o banco, junte as partes em ordem:
 
