@@ -1,0 +1,22 @@
+{
+ "mes": "2026-12",
+ "linhas": 74791846,
+ "bytes": 2017472512,
+ "partes": [
+  {
+   "nome": "cnpj.duckdb.00",
+   "bytes": 1000000000,
+   "sha256": "1d09834c7ad50c888597035d974f540a5ffd450482f9525cc5c0a3d0343db657"
+  },
+  {
+   "nome": "cnpj.duckdb.01",
+   "bytes": 1000000000,
+   "sha256": "2eab972db84b5ef438d8abd9d2b31a62bf1753249585a0c3481adf0980078c3e"
+  },
+  {
+   "nome": "cnpj.duckdb.02",
+   "bytes": 17472512,
+   "sha256": "90b7284f5a2d3c3d082f39c8c046d4f6f67c2534c2d30bd5b687ccbbf41bdac8"
+  }
+ ]
+}
